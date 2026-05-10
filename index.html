@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindForge — Mapa Mental Interativo</title>
+  <meta name="description" content="Crie mapas mentais interativos com tópicos, subtópicos, imagens e PDFs em um visual dark moderno." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Toolbar -->
+    <header class="toolbar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div class="brand-text">
+          <div class="brand-title">MindForge</div>
+          <div class="brand-sub">Mapa mental dark</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <button id="btn-add" class="btn btn-primary" title="Novo tópico">＋ Tópico</button>
+      <button id="btn-clear" class="btn btn-secondary" title="Limpar tudo">⌫ Limpar</button>
+    </header>
+
+    <!-- Hint -->
+    <div class="hint">
+      Clique com o botão direito em um card para ver as opções • Arraste para organizar • Clique no card para expandir/recolher
+    </div>
+
+    <!-- Centralize -->
+    <button id="btn-center" class="btn-center" title="Centralizar mapa">
+      <span class="dot"></span><span class="lbl">Centralizar</span>
+    </button>
+
+    <!-- Canvas -->
+    <div id="canvas" class="canvas">
+      <div id="world" class="world">
+        <svg id="svg-lines" class="svg-lines">
+          <defs>
+            <linearGradient id="line-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="oklch(0.78 0.18 220)" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="oklch(0.75 0.2 300)" stop-opacity="0.7" />
+            </linearGradient>
+            <filter id="line-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.5" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <g id="lines-group"></g>
+        </svg>
+        <div id="nodes-layer"></div>
+      </div>
+    </div>
+
+    <!-- Hidden file inputs -->
+    <input id="img-input" type="file" accept="image/*" hidden />
+    <input id="pdf-input" type="file" accept="application/pdf" hidden />
+
+    <!-- Context menu -->
+    <div id="ctx-overlay" class="ctx-overlay hidden"></div>
+    <div id="ctx-menu" class="ctx-menu hidden"></div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox hidden">
+      <div id="lightbox-content"></div>
+      <button id="lightbox-close" class="lightbox-close" title="Fechar">✕</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
